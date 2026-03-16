@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-slate-50" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>POS Admin Dashboard</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- FontAwesome for Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4f46e5', // Indigo-600
+          },
+          borderRadius: {
+            'xl': '0.75rem',
+            '2xl': '1rem',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-scrollbars">
+    /* Custom scrollbar for better UI feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="h-full text-slate-700">
+<div class="flex h-screen overflow-hidden">
+<!-- BEGIN: Sidebar Navigation -->
+<aside class="w-64 bg-white border-r border-slate-200 flex-shrink-0 hidden md:flex flex-col" data-purpose="sidebar">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-indigo-600 w-10 h-10 rounded-lg flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+<i class="fas fa-cash-register text-xl"></i>
+</div>
+<span class="font-bold text-xl tracking-tight text-slate-800">POS<span class="text-indigo-600">Pro</span></span>
+</div>
+<nav class="flex-1 px-4 space-y-1 mt-4">
+<!-- Dashboard Link (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 text-indigo-600 bg-indigo-50 rounded-xl font-medium transition-all" href="#">
+<i class="fas fa-th-large w-5"></i>
+<span>Dashboard</span>
+</a>
+<!-- Transactions Link -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl transition-all group" href="#">
+<i class="fas fa-exchange-alt w-5 transition-colors group-hover:text-indigo-600"></i>
+<span>Transactions</span>
+</a>
+<!-- Products Link -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl transition-all group" href="#">
+<i class="fas fa-boxes w-5 transition-colors group-hover:text-indigo-600"></i>
+<span>Products</span>
+</a>
+<!-- Reports Link -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl transition-all group" href="#">
+<i class="fas fa-chart-line w-5 transition-colors group-hover:text-indigo-600"></i>
+<span>Reports</span>
+</a>
+<!-- Settings Link -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 hover:text-slate-900 rounded-xl transition-all group" href="#">
+<i class="fas fa-cog w-5 transition-colors group-hover:text-indigo-600"></i>
+<span>Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-100">
+<button class="w-full flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 rounded-xl transition-all">
+<i class="fas fa-sign-out-alt w-5"></i>
+<span>Logout</span>
+</button>
+</div>
+</aside>
+<!-- END: Sidebar Navigation -->
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- BEGIN: Top Header -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-shrink-0" data-purpose="main-header">
+<!-- Search Bar -->
+<div class="relative w-96 max-w-lg">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+<i class="fas fa-search"></i>
+</span>
+<input class="block w-full pl-10 pr-3 py-2 border border-slate-200 rounded-lg bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm" placeholder="Search data, transactions..." type="text"/>
+</div>
+<!-- Right Side Actions -->
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-400 hover:text-indigo-600 transition-colors">
+<i class="fas fa-bell text-xl"></i>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="h-8 w-px bg-slate-200 mx-2"></div>
+<!-- User Profile -->
+<div class="flex items-center gap-3 cursor-pointer group" data-purpose="user-profile-section">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold text-slate-800 leading-tight">Alex Harrison</p>
+<p class="text-xs text-slate-500">Store Manager</p>
+</div>
+<img alt="Avatar" class="w-10 h-10 rounded-full border-2 border-transparent group-hover:border-indigo-100 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeMQa4lKP0iekbj2ph78flyJal05LtoUHseR8vv7x7rzd1-gnBFd9-T4kcugUjq8i48QH5lChi5ePJkMFx7hutzRLt8xfwx3CjU0ez5pHrN81FAd0b7FmkB5fIDxhdoTkU8DIt6HlujObbzJXRFFR-rPQ-QDekGqarMsbg4athxSn_G1p-Ok7DuEV4vtt1uYDFhlVe3XCkT0hahRLbPuVl4xaMdShL15Yn0ljMhWPr2ZBHwSXnbE22d_tZ3Jy167nce_yjMQxLNgg"/>
+<i class="fas fa-chevron-down text-xs text-slate-400"></i>
+</div>
+</div>
+</header>
+<!-- END: Top Header -->
+<!-- BEGIN: Scrollable Main Area -->
+<main class="flex-1 overflow-y-auto p-6 space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="text-2xl font-bold text-slate-900">Dashboard Overview</h1>
+<p class="text-slate-500">Welcome back, here's what's happening today.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-white border border-slate-200 px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-50 transition-all">
+<i class="fas fa-calendar-alt mr-2"></i> Last 30 Days
+            </button>
+<button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 shadow-sm shadow-indigo-200 transition-all">
+<i class="fas fa-plus mr-2"></i> New Sale
+            </button>
+</div>
+</div>
+<!-- BEGIN: Statistics Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-purpose="stats-grid">
+<!-- Total Sales -->
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Total Sales</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1">$24,560.00</h3>
+<p class="text-xs text-emerald-600 font-medium mt-2">
+<i class="fas fa-arrow-up mr-1"></i> 12.5% <span class="text-slate-400">vs last month</span>
+</p>
+</div>
+<div class="bg-indigo-50 text-indigo-600 w-12 h-12 rounded-xl flex items-center justify-center">
+<i class="fas fa-dollar-sign text-xl"></i>
+</div>
+</div>
+<!-- Total Transactions -->
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Total Transactions</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1">1,240</h3>
+<p class="text-xs text-emerald-600 font-medium mt-2">
+<i class="fas fa-arrow-up mr-1"></i> 5.2% <span class="text-slate-400">vs last week</span>
+</p>
+</div>
+<div class="bg-blue-50 text-blue-600 w-12 h-12 rounded-xl flex items-center justify-center">
+<i class="fas fa-receipt text-xl"></i>
+</div>
+</div>
+<!-- New Customers -->
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">New Customers</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1">184</h3>
+<p class="text-xs text-rose-600 font-medium mt-2">
+<i class="fas fa-arrow-down mr-1"></i> 2.1% <span class="text-slate-400">vs last week</span>
+</p>
+</div>
+<div class="bg-purple-50 text-purple-600 w-12 h-12 rounded-xl flex items-center justify-center">
+<i class="fas fa-users text-xl"></i>
+</div>
+</div>
+<!-- Low Stock Items -->
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Low Stock Items</p>
+<h3 class="text-2xl font-bold text-slate-900 mt-1">12</h3>
+<p class="text-xs text-amber-600 font-medium mt-2">
+                Requires Attention
+              </p>
+</div>
+<div class="bg-rose-50 text-rose-600 w-12 h-12 rounded-xl flex items-center justify-center">
+<i class="fas fa-exclamation-triangle text-xl"></i>
+</div>
+</div>
+</section>
+<!-- END: Statistics Cards -->
+<!-- BEGIN: Recent Transactions Table -->
+<section class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden" data-purpose="recent-transactions">
+<div class="p-6 border-b border-slate-100 flex items-center justify-between">
+<h2 class="text-lg font-bold text-slate-900">Recent Transactions</h2>
+<button class="text-indigo-600 text-sm font-semibold hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50/50 text-slate-500 text-xs uppercase tracking-wider font-semibold">
+<th class="px-6 py-4">Transaction ID</th>
+<th class="px-6 py-4">Customer</th>
+<th class="px-6 py-4">Date</th>
+<th class="px-6 py-4">Amount</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900">#TRX-9821</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">JD</div>
+<span>John Doe</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-500">Oct 24, 2023 • 14:20</td>
+<td class="px-6 py-4 font-semibold text-slate-900">$120.50</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">Completed</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-indigo-600"><i class="fas fa-ellipsis-h"></i></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900">#TRX-9820</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">SS</div>
+<span>Sarah Smith</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-500">Oct 24, 2023 • 13:45</td>
+<td class="px-6 py-4 font-semibold text-slate-900">$45.00</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">Completed</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-indigo-600"><i class="fas fa-ellipsis-h"></i></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900">#TRX-9819</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">MW</div>
+<span>Mike Wilson</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-500">Oct 24, 2023 • 12:10</td>
+<td class="px-6 py-4 font-semibold text-slate-900">$312.99</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-100">Pending</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-indigo-600"><i class="fas fa-ellipsis-h"></i></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-medium text-slate-900">#TRX-9818</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">EB</div>
+<span>Emma Brown</span>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-500">Oct 23, 2023 • 18:30</td>
+<td class="px-6 py-4 font-semibold text-slate-900">$89.20</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">Completed</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-indigo-600"><i class="fas fa-ellipsis-h"></i></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer -->
+<div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between text-sm text-slate-500">
+<p>Showing 1 to 4 of 50 transactions</p>
+<div class="flex gap-2">
+<button class="p-2 border border-slate-200 rounded hover:bg-slate-50 disabled:opacity-50" disabled=""><i class="fas fa-chevron-left"></i></button>
+<button class="p-2 border border-slate-200 rounded hover:bg-slate-50"><i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+</section>
+<!-- END: Recent Transactions Table -->
+</main>
+<!-- END: Scrollable Main Area -->
+</div>
+</div>
+</body></html>
